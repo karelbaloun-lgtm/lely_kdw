@@ -708,6 +708,8 @@
 :root[data-theme] details.group summary .count{background:var(--g-input);border:1px solid var(--g-line);}
 :root[data-theme] .item-row{border-top-color:var(--g-line);}
 :root[data-theme] .item-thumb{background:var(--g-input);border:1px solid var(--g-line);}
+:root[data-theme="dark"] .item-thumb{background:#d4d8de;border-color:rgba(255,255,255,.12);}   /* Fotos (weißer Hintergrund, multiply) brauchen hellen Grund, sonst werden sie fast schwarz */
+@media (prefers-color-scheme: dark){ :root[data-theme="auto"] .item-thumb{background:#d4d8de;border-color:rgba(255,255,255,.12);} }
 :root[data-theme] .sec{padding:14px 16px;}
 :root[data-theme] .search-box{border-radius:14px;}
 
@@ -824,6 +826,13 @@
 .mn-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;background:none;padding:9px 6px;border-radius:9px;font-weight:700;font-size:.85rem;color:var(--muted);cursor:pointer;font-family:inherit;}
 .mn-seg button.active{color:var(--ink);background:var(--g-input,#fff);border-color:var(--g-brd);box-shadow:var(--g-hi), 0 1px 3px rgba(15,23,42,.12);}
 
+/* --- Neuigkeiten / "Was ist neu?" (assets/news.js) --- */
+.mn-news{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--g-input,#fff);border:1px solid var(--g-line,rgba(0,0,0,.1));}
+.mn-news-date{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--g-tint-ink,var(--lely-red));margin-bottom:4px;}
+.mn-news ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.45;}
+.mn-news li{margin:3px 0;}
+.mn-ok{margin-top:14px;color:#fff;background:var(--lely-red);border-color:transparent;box-shadow:none;}
+
 /* GLASS-END */
 </style>
 </head>
@@ -851,7 +860,7 @@
     </div>
     <div class="topbar-left">
       <div class="topbar-title">Lely KDW</div>
-      <div class="topbar-sub">Letzte Aktualisierung: 18.11.2026</div>
+      <div class="topbar-sub">Letzte Aktualisierung: 28.11.2026</div>
     </div>
     <div class="topbar-actions"><a class="topbar-menu" id="link-menu" href="../"><svg class="ic ic-solo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Menü</a></div>
   </div>
@@ -1079,7 +1088,7 @@
       <button type="button" class="modal-choice-btn" id="btn-open-addhome" style="width:100%;text-align:center;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>Zum Startbildschirm hinzufügen</button>
     </div>
     <button type="button" class="modal-cancel" id="btn-settings-close">Schließen</button>
-    <div style="margin-top:20px;text-align:center;font-size:11px;color:var(--muted);">Letzte Aktualisierung: 18.11.2026</div>
+    <div style="margin-top:20px;text-align:center;font-size:11px;color:var(--muted);">Letzte Aktualisierung: 28.11.2026</div>
     <div style="margin-top:8px;text-align:center;font-size:11px;color:var(--muted);">© 2026 Karel Baloun, k.baloun@eder-gmbh.de — Alle Rechte vorbehalten</div>
   </div>
 </div>
@@ -2383,6 +2392,7 @@ document.addEventListener('keydown', (e)=>{
 </script>
 
 <script src="/assets/data.js"></script>
+<script src="/assets/news.js"></script>
 <script src="/assets/menu.js"></script>
 </body>
 </html>

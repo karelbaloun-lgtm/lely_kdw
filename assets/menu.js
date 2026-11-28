@@ -16,6 +16,7 @@
     moon: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     contrast: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>',
     phone: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+    news: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V8"/><path d="M4 4v15a2 2 0 0 0 2 2h14"/><line x1="8" y1="9" x2="15" y2="9"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>',
     box: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
   };
   function $(id){ return document.getElementById(id); }
@@ -68,6 +69,7 @@
       '<div class="mn-sec"><h4>Schrift</h4><div class="mn-seg" id="mn-font">' +
         '<button type="button" data-v="lely"' + (font === 'lely' ? ' class="active"' : '') + '>Lely</button>' +
         '<button type="button" data-v="system"' + (font === 'system' ? ' class="active"' : '') + '>System</button></div></div>' +
+      '<div class="mn-sec"><h4>Neuigkeiten</h4><p>' + esc(newsTeaser()) + '</p><button type="button" class="mn-btn" id="mn-news">' + ICO.news + 'Was ist neu? – alle Änderungen</button></div>' +
       '<div class="mn-sec"><h4>Auf dem Startbildschirm</h4><button type="button" class="mn-btn" id="mn-home">' + ICO.phone + 'Zum Startbildschirm hinzufügen</button></div>' +
       '<div class="mn-sec"><h4>In Arbeit</h4><p>Diese Funktionen werden noch weiterentwickelt.</p>' +
         '<a class="mn-btn" href="/auto/">' + ICO.car + 'Aus dem Auto abbuchen</a>' +
@@ -78,6 +80,7 @@
     $('mn-close').onclick = close;
     $('mn-who').onclick = function(){ view = 'center'; render(); };
     $('mn-home').onclick = function(){ view = 'home'; render(); };
+    $('mn-news').onclick = function(){ view = 'news'; render(); };
     bindSeg('mn-theme', function(v){ set('kdw_theme', v); document.documentElement.setAttribute('data-theme', v); });
     bindSeg('mn-font', function(v){ set('kdw_font', v); document.documentElement.setAttribute('data-font', v); });
     paintBackupList();
@@ -148,10 +151,52 @@
     }).catch(function(err){ msg(err.message || 'Die Datei konnte nicht gelesen werden.', false); });
   }
 
+  // --- Neuigkeiten ("Was ist neu?"): Daten aus /assets/news.js, neueste zuerst ---
+  var NEWS = (window.KDW_NEWS || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+  var KEY_NEWS = 'kdw_news_seen';
+  function deDate(iso){ var p = String(iso).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
+  function newsTeaser(){ return NEWS.length ? 'Letzte Änderung: ' + deDate(NEWS[0].date) : 'Noch keine Einträge.'; }
+  function newsList(entries){
+    return entries.map(function(n){
+      return '<div class="mn-news"><div class="mn-news-date">' + esc(deDate(n.date)) + '</div><ul>' + n.items.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+  function renderNews(){
+    box.innerHTML = '<div class="mn-head"><h3>Neuigkeiten</h3><button type="button" class="mn-x" id="mn-close" aria-label="Schließen">' + ICO.close + '</button></div>' +
+      (NEWS.length ? newsList(NEWS) : '<p class="mn-muted">Noch keine Einträge.</p>') +
+      '<button type="button" class="mn-link" id="mn-back">← zurück</button>';
+    $('mn-close').onclick = close; $('mn-back').onclick = function(){ view = 'main'; render(); };
+  }
+  var freshNews = [];
+  function renderWhatsNew(){
+    box.innerHTML = '<div class="mn-head"><h3>Was ist neu?</h3><button type="button" class="mn-x" id="mn-close" aria-label="Schließen">' + ICO.close + '</button></div>' +
+      newsList(freshNews) +
+      '<button type="button" class="mn-btn mn-ok" id="mn-ok">Alles klar</button>' +
+      '<button type="button" class="mn-link" id="mn-all">Alle Neuigkeiten anzeigen</button>';
+    $('mn-close').onclick = close; $('mn-ok').onclick = close;
+    $('mn-all').onclick = function(){ view = 'news'; render(); };
+  }
+  // Einmal nach einer Aktualisierung zeigen. Wer die App zum ersten Mal öffnet (noch kein Name gewählt), bekommt kein Fenster.
+  function checkNews(){
+    if (!NEWS.length) return;
+    var latest = NEWS[0].date, seen = get(KEY_NEWS, '');
+    if (seen >= latest) return;
+    if (!get(KEY_NAME, '')){ set(KEY_NEWS, latest); return; }
+    freshNews = NEWS.filter(function(n){ return n.date > seen; });
+    if (!seen) freshNews = NEWS.slice(0, 1);                 // bisher noch nie gesehen: nur die neueste Änderung zeigen
+    setTimeout(function(){
+      if (ov && ov.classList.contains('mn-show')) return;   // Menü ist gerade offen -> beim nächsten Mal
+      if (document.querySelector('.kw-ov')) return;          // Willkommens-Dialog (Center/Name) läuft gerade
+      set(KEY_NEWS, latest); open('whatsnew');
+    }, 1300);                                                // erst nach der Lade-Animation
+  }
+
   function render(){
     if (view === 'center') renderCenters();
     else if (view.indexOf('names:') === 0) renderNames(view.slice(6));
     else if (view === 'home') renderHome();
+    else if (view === 'news') renderNews();
+    else if (view === 'whatsnew') renderWhatsNew();
     else renderMain();
     box.scrollTop = 0;
   }
@@ -174,6 +219,7 @@
       el.addEventListener('click', function(e){ e.preventDefault(); open(); });
     });
   }
-  window.KDWMenu = { open: open, close: close, changeWho: function(){ open('center'); } };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+  window.KDWMenu = { open: open, close: close, news: function(){ open('news'); }, changeWho: function(){ open('center'); } };
+  function start(){ wire(); checkNews(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

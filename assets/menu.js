@@ -59,7 +59,6 @@
         navItem('/', ICO.home, 'Start', 'Übersicht', cur === 'home') +
         navItem('/kdw/?m=kdw', ICO.tool, 'Einbau + Verbrauchsmaterial', 'LELY, Würth, Berner', cur === 'kdw') +
         navItem('/kdw/?m=kunde', ICO.truck, 'Material für Kunden', 'Fehlendes Material nachbestellen', cur === 'kunde') +
-        navItem('/auto/', ICO.car, 'Aus dem Auto abbuchen', 'Entnahme aus dem Auto-Bestand', cur === 'auto') +
       '</div>' +
       '<div class="mn-sec"><h4>Center und Name</h4><div class="mn-who">' + esc(whoText()) + '</div><button type="button" class="mn-btn" id="mn-who">Center / Name ändern</button></div>' +
       '<div class="mn-sec"><h4>Design</h4><div class="mn-seg" id="mn-theme">' +
@@ -70,8 +69,9 @@
         '<button type="button" data-v="lely"' + (font === 'lely' ? ' class="active"' : '') + '>Lely</button>' +
         '<button type="button" data-v="system"' + (font === 'system' ? ' class="active"' : '') + '>System</button></div></div>' +
       '<div class="mn-sec"><h4>Auf dem Startbildschirm</h4><button type="button" class="mn-btn" id="mn-home">' + ICO.phone + 'Zum Startbildschirm hinzufügen</button></div>' +
-      '<div class="mn-sec"><h4>Bestand zählen (in Arbeit)</h4><p>Bestandsliste vom Lager laden, zählen und als Auto-Bestand übernehmen. Wird noch weiterentwickelt.</p>' +
-        '<a class="mn-btn" href="/bestand/">' + ICO.box + 'Bestand zählen</a></div>' +
+      '<div class="mn-sec"><h4>In Arbeit</h4><p>Diese Funktionen werden noch weiterentwickelt.</p>' +
+        '<a class="mn-btn" href="/auto/">' + ICO.car + 'Aus dem Auto abbuchen</a>' +
+        '<a class="mn-btn" href="/bestand/" style="margin-top:8px">' + ICO.box + 'Bestand zählen</a></div>' +
       '<div class="mn-sec"><h4>Auto-Bestand sichern</h4><p>Der Auto-Bestand liegt in deinem Telefon und wird – wenn eine Verbindung besteht – automatisch auf dem Server gespeichert. Zusätzlich kannst du ihn hier als Datei sichern und wiederherstellen.</p>' +
         '<div class="mn-list" id="mn-list"></div><div class="mn-row"><button type="button" class="mn-btn" id="mn-bk-save">Sicherung speichern</button><button type="button" class="mn-btn" id="mn-bk-load">Sicherung wiederherstellen</button></div>' +
         '<input type="file" id="mn-bk-file" accept=".json,application/json" hidden><div class="mn-msg" id="mn-msg"></div></div>';

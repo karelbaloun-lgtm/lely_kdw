@@ -10,41 +10,27 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <script>(function(){ var f = 'lely'; try{ f = localStorage.getItem('kdw_font') || 'lely'; }catch(e){} document.documentElement.setAttribute('data-font', f === 'system' ? 'system' : 'lely'); })();</script>
 <style id="splash-css">
-/* Lade-Animation (Liquid Glass, Vektor): erscheint erst, wenn das Laden länger als ~0,25 s dauert, und verschwindet, sobald die Seite fertig ist */
-#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;overflow:hidden;
+/* Lade-Animation (ruhig, Vektor): erscheint erst, wenn das Laden länger als ~0,25 s dauert, und verschwindet, sobald die Seite fertig ist */
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;overflow:hidden;
   background:#eceff3;opacity:0;animation:sp-in .35s ease .25s forwards;transition:opacity .4s ease, visibility .4s;}
 :root[data-theme="dark"] #splash{background:#0b0d11;}
 @media (prefers-color-scheme: dark){ :root[data-theme="auto"] #splash{background:#0b0d11;} }
 #splash.sp-done{opacity:0 !important;visibility:hidden;animation:none;}
 @keyframes sp-in{to{opacity:1}}
-#splash .sp-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;will-change:transform;}
-#splash .sp-o1{width:340px;height:340px;left:-80px;top:-60px;background:radial-gradient(circle,rgba(200,16,46,.30),transparent 70%);animation:sp-float1 7s ease-in-out infinite alternate;}
-#splash .sp-o2{width:380px;height:380px;right:-120px;bottom:-80px;background:radial-gradient(circle,rgba(70,110,220,.24),transparent 70%);animation:sp-float2 8s ease-in-out infinite alternate;}
-@keyframes sp-float1{to{transform:translate(70px,50px) scale(1.15)}}
-@keyframes sp-float2{to{transform:translate(-60px,-40px) scale(1.1)}}
-#splash .sp-card{position:relative;width:132px;height:132px;border-radius:34px;display:flex;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);animation:sp-bob 2.6s ease-in-out infinite alternate;}
-:root[data-theme="dark"] #splash .sp-card{background:rgba(30,33,41,.55);border-color:rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);}
-@media (prefers-color-scheme: dark){ :root[data-theme="auto"] #splash .sp-card{background:rgba(30,33,41,.55);border-color:rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);} }
-@keyframes sp-bob{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
-#splash .sp-logo{width:92px;height:auto;overflow:visible;}
-#splash .sp-box{fill:#C8102E;transform-origin:110px 70px;animation:sp-pop .7s cubic-bezier(.2,.9,.3,1.2) both;}
-#splash .sp-ring{fill:none;stroke:#fff;stroke-width:6.5;stroke-dasharray:540;stroke-dashoffset:540;animation:sp-draw 1.4s ease-in-out .15s infinite alternate;}
-#splash .sp-word{fill:#fff;font-family:Arial,sans-serif;font-weight:900;font-size:50px;letter-spacing:-2px;text-anchor:middle;opacity:0;animation:sp-fade .6s ease .35s forwards;}
-@keyframes sp-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes sp-draw{to{stroke-dashoffset:0}}
-@keyframes sp-fade{to{opacity:1}}
-#splash .sp-kitt{display:flex;gap:4px;align-items:center;}
-#splash .sp-kitt i{position:relative;display:block;width:10px;height:8px;border-radius:3px;background:rgba(200,16,46,.18);}
-#splash .sp-kitt i::before,#splash .sp-kitt i::after{content:"";position:absolute;inset:0;border-radius:3px;background:#ff2f4a;box-shadow:0 0 9px 2px rgba(255,47,74,.75);opacity:0;animation:sp-kitt 1.6s linear infinite;}
-#splash .sp-kitt i::before{animation-delay:calc(var(--i) * .08s);}
-#splash .sp-kitt i::after{animation-delay:calc(.8s + (10 - var(--i)) * .08s);}
-@keyframes sp-kitt{0%{opacity:1}8%{opacity:.7}20%{opacity:.25}32%{opacity:0}100%{opacity:0}}
+#splash .sp-logo{width:96px;height:auto;filter:drop-shadow(0 6px 16px rgba(15,23,42,.12));}
+#splash .sp-box{fill:#C8102E;}
+#splash .sp-ring{fill:none;stroke:#fff;stroke-width:6.5;}
+#splash .sp-word{fill:#fff;font-family:Arial,sans-serif;font-weight:900;font-size:50px;letter-spacing:-2px;text-anchor:middle;}
+/* KITT-Lauflicht: ein weicher roter Lichtstreifen gleitet auf einer dünnen Linie hin und her */
+#splash .sp-kitt{position:relative;width:180px;height:3px;border-radius:2px;overflow:hidden;background:rgba(200,16,46,.12);}
+:root[data-theme="dark"] #splash .sp-kitt{background:rgba(255,60,80,.12);}
+@media (prefers-color-scheme: dark){ :root[data-theme="auto"] #splash .sp-kitt{background:rgba(255,60,80,.12);} }
+#splash .sp-kitt i{position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:2px;
+  background:linear-gradient(90deg,rgba(227,32,61,0),rgba(227,32,61,.85) 35%,#ff3a55 50%,rgba(227,32,61,.85) 65%,rgba(227,32,61,0));
+  box-shadow:0 0 8px rgba(255,58,85,.5);animation:sp-kitt 1.3s cubic-bezier(.45,0,.55,1) infinite alternate;}
+@keyframes sp-kitt{from{transform:translateX(-30%)}to{transform:translateX(193%)}}
 @media (prefers-reduced-motion: reduce){
-  #splash .sp-orb,#splash .sp-card,#splash .sp-box,#splash .sp-kitt i::before,#splash .sp-kitt i::after{animation:none !important;}
-  #splash .sp-kitt i:nth-child(6)::before{opacity:.85;}
-  #splash .sp-ring{animation:none;stroke-dashoffset:0;} #splash .sp-word{animation:none;opacity:1;}
+  #splash .sp-kitt i{animation:none;transform:translateX(81%);}
 }
 @media print{#splash{display:none !important}}
 </style>
@@ -358,6 +344,24 @@
   .chip-center{flex:0 0 auto;border:1.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;max-width:48%;}
   .chip-center span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .chip-center i{font-style:normal;color:var(--muted);font-size:.7rem;}
+  .hero{display:block;margin-top:16px;padding:18px;border-radius:16px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent;
+    background:var(--g-surf,var(--card));border:1px solid var(--g-brd,var(--border));box-shadow:var(--g-sh,none), var(--g-hi,none);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);}
+  .hero:active{opacity:.92;}
+  .hero-top{display:flex;align-items:center;gap:14px;}
+  .hero-ico{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:var(--g-tint,rgba(200,16,46,.09));box-shadow:inset 0 0 0 1px var(--g-tint-brd,rgba(200,16,46,.18));}
+  .hero-ico svg{width:23px;height:23px;fill:none;stroke:var(--g-tint-ink,var(--lely-red));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .hero-t{font-size:1.15rem;line-height:1.2;font-family:var(--font-head,inherit);font-weight:500;}
+  .hero-brands{margin-top:3px;font-size:.82rem;color:var(--muted);letter-spacing:.02em;}
+  .hero-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:12px;border-radius:10px;color:#fff;font-weight:600;font-size:.95rem;
+    background:var(--lely-red);}
+  .hero-btn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .tiles.tiles-more{margin-top:12px !important;}
+  :root[data-theme] .tiles-more a.tile{border-radius:16px;min-height:0;padding:14px 16px;}
+  :root[data-theme] .tiles-more .tile-ico{width:46px;height:46px;border-radius:12px;}
+  :root[data-theme] .tiles-more .tile-ico svg{width:23px;height:23px;}
+  :root[data-theme] .tiles-more .tile-title{font-size:1rem;}
   .glabel{margin:22px 4px 8px;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
   .tiles{margin-top:0;gap:10px;grid-template-columns:1fr;}
   @media (min-width:700px){ .tiles{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));} }
@@ -609,15 +613,12 @@
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <div class="sp-orb sp-o1"></div><div class="sp-orb sp-o2"></div>
-  <div class="sp-card">
-    <svg class="sp-logo" viewBox="0 0 220 140" aria-hidden="true">
-      <rect class="sp-box" x="0" y="0" width="220" height="140" rx="14"/>
-      <ellipse class="sp-ring" cx="110" cy="70" rx="93" ry="50"/>
-      <g transform="translate(110,70) skewX(-10) translate(-110,-70)"><text class="sp-word" x="110" y="88">LELY</text></g>
-    </svg>
-  </div>
-  <div class="sp-kitt" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></div>
+  <svg class="sp-logo" viewBox="0 0 220 140" aria-hidden="true">
+    <rect class="sp-box" x="0" y="0" width="220" height="140" rx="14"/>
+    <ellipse class="sp-ring" cx="110" cy="70" rx="93" ry="50"/>
+    <g transform="translate(110,70) skewX(-10) translate(-110,-70)"><text class="sp-word" x="110" y="88">LELY</text></g>
+  </svg>
+  <div class="sp-kitt" aria-hidden="true"><i></i></div>
 </div>
 
 
@@ -642,18 +643,16 @@
     <button type="button" class="chip-center" id="chip-center" aria-label="Center ändern"><span id="chip-text"></span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
   </div>
 
-  <div class="glabel">Bestellen</div>
-  <div class="tiles">
-    <a class="tile" href="kdw/?m=kdw"><div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div><div class="tile-title">Einbau + Verbrauchsmaterial</div><div class="tile-sub">Bestellung fürs Lager · LELY, Würth, Berner</div></div><span class="tile-go"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span></a>
+  <a class="hero" href="kdw/?m=kdw">
+    <div class="hero-top"><div class="hero-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div><div class="hero-t">Einbau + Verbrauchsmaterial</div><div class="hero-brands">LELY · Würth · Berner</div></div></div>
+    <div class="hero-btn">Bestellung starten<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
+  </a>
+
+  <div class="tiles tiles-more">
     <a class="tile" href="kdw/?m=kunde"><div class="tile-ico"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="14" height="12" rx="1.5"/><path d="M15 8h4l3 3.4V16h-7z"/><circle cx="5.5" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg></div><div><div class="tile-title">Material für Kunden</div><div class="tile-sub">Fehlendes Material beim Kunden nachbestellen</div></div><span class="tile-go"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span></a>
   </div>
 
-  <div class="glabel">Auto</div>
-  <div class="tiles">
-    <a class="tile t-auto" href="auto/"><div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></div><div><div class="tile-title">Aus dem Auto abbuchen</div><div class="tile-sub">Entnahme für einen Kunden aus dem Auto-Bestand</div></div><span class="tile-go"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></span></a>
-  </div>
-
-  <div class="foot2">Letzte Aktualisierung: 19.11.2026</div>
+  <div class="foot2">Letzte Aktualisierung: 28.11.2026</div>
 </div>
 
 <script>

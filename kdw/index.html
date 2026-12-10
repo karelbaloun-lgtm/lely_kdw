@@ -1192,10 +1192,22 @@ function addPersonOptions(selectEl){   // Monteure; bei mehreren Centern nach Ce
     groups[k].forEach(([p, i]) => { const o = document.createElement('option'); o.value = String(i); o.textContent = p.name; parent.appendChild(o); });
   });
 }
+// Einfache Schreibweise für E-Mails (Menü → E-Mail): manche Outlook-Installationen zeigen Sonderzeichen aus dem Link falsch an
+// (z. B. „StraÃŸe“, „Â“). Dann werden ä/ö/ü/ß usw. ersetzt und geschützte Leerzeichen zu normalen Leerzeichen.
+function mailSimple(s){
+  s = String(s);
+  try { if (localStorage.getItem('kdw_mail_simple') !== '1') return s; } catch (e) { return s; }
+  const MAP = { 'ä':'ae', 'ö':'oe', 'ü':'ue', 'ß':'ss', 'Ø':'Dm', 'ø':'dm', '²':'2', '°':' Grad', '→':'->', '–':'-', '—':'-', '×':'x', '€':'EUR',
+    '„':'"', '“':'"', '”':'"', '‚':"'", '‘':"'", '’':"'", '\u00A0':' ' };
+  const UP = { 'Ä':['AE','Ae'], 'Ö':['OE','Oe'], 'Ü':['UE','Ue'] };
+  s = s.replace(/[ÄÖÜ]/g, (m, i, str) => UP[m][/[A-Z]/.test(str.charAt(i - 1)) || /[A-Z]/.test(str.charAt(i + 1)) ? 0 : 1]);
+  s = s.replace(/[^\x00-\x7F]/g, ch => MAP[ch] !== undefined ? MAP[ch] : (ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x00-\x7F]/g, '')));
+  return s;
+}
 function mailtoUrl(r, subject, body){
   const q = [];
   if (r.bcc) q.push('bcc=' + encodeURIComponent(r.bcc));
-  q.push('subject=' + encodeURIComponent(subject), 'body=' + encodeURIComponent(body));
+  q.push('subject=' + encodeURIComponent(mailSimple(subject)), 'body=' + encodeURIComponent(mailSimple(body)));
   return 'mailto:' + r.to + '?' + q.join('&');
 }
 function needRecipient(r, p){

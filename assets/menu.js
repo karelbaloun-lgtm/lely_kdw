@@ -53,6 +53,7 @@
 
   function renderMain(){
     var cur = currentNavKey();
+    var mailSimple = get('kdw_mail_simple', '0') === '1';
     var theme = get('kdw_theme', 'auto'), font = get('kdw_font', 'lely') === 'system' ? 'system' : 'lely';
     box.innerHTML =
       '<div class="mn-head"><h3>Menü</h3><button type="button" class="mn-x" id="mn-close" aria-label="Schließen">' + ICO.close + '</button></div>' +
@@ -69,6 +70,9 @@
       '<div class="mn-sec"><h4>Schrift</h4><div class="mn-seg" id="mn-font">' +
         '<button type="button" data-v="lely"' + (font === 'lely' ? ' class="active"' : '') + '>Lely</button>' +
         '<button type="button" data-v="system"' + (font === 'system' ? ' class="active"' : '') + '>System</button></div></div>' +
+      '<div class="mn-sec"><h4>E-Mail</h4><p>Zeigt Outlook in der Bestell-E-Mail Sonderzeichen falsch an (z. B. „StraÃŸe“)? Dann „Einfach“ wählen: ä, ö, ü, ß werden zu ae, oe, ue, ss.</p><div class="mn-seg" id="mn-mail">' +
+        '<button type="button" data-v="0"' + (mailSimple ? '' : ' class="active"') + '>Normal</button>' +
+        '<button type="button" data-v="1"' + (mailSimple ? ' class="active"' : '') + '>Einfach</button></div></div>' +
       '<div class="mn-sec"><h4>Neuigkeiten</h4><p>' + esc(newsTeaser()) + '</p><button type="button" class="mn-btn" id="mn-news">' + ICO.news + 'Was ist neu? – alle Änderungen</button></div>' +
       '<div class="mn-sec"><h4>Auf dem Startbildschirm</h4><button type="button" class="mn-btn" id="mn-home">' + ICO.phone + 'Zum Startbildschirm hinzufügen</button></div>' +
       '<div class="mn-sec"><h4>In Arbeit</h4><p>Diese Funktionen werden noch weiterentwickelt.</p>' +
@@ -82,6 +86,7 @@
     $('mn-home').onclick = function(){ view = 'home'; render(); };
     $('mn-news').onclick = function(){ view = 'news'; render(); };
     bindSeg('mn-theme', function(v){ set('kdw_theme', v); document.documentElement.setAttribute('data-theme', v); });
+    bindSeg('mn-mail', function(v){ set('kdw_mail_simple', v); });
     bindSeg('mn-font', function(v){ set('kdw_font', v); document.documentElement.setAttribute('data-font', v); });
     paintBackupList();
     $('mn-bk-save').onclick = backupSave;

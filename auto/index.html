@@ -372,6 +372,7 @@
            radial-gradient(480px 360px at 20% 100%, rgba(255,150,70,.07), transparent 70%);
   --g-surf:rgba(255,255,255,.66);
   --g-surf-strong:rgba(255,255,255,.88);
+  --g-pop:rgba(255,255,255,.985);
   --g-brd:rgba(255,255,255,.78);
   --g-line:rgba(15,23,42,.09);
   --g-input:rgba(255,255,255,.80);
@@ -392,6 +393,7 @@
            radial-gradient(480px 360px at 20% 100%, rgba(255,140,60,.08), transparent 70%);
   --g-surf:rgba(27,30,37,.60);
   --g-surf-strong:rgba(30,33,41,.88);
+  --g-pop:rgba(28,31,38,.985);
   --g-brd:rgba(255,255,255,.09);
   --g-line:rgba(255,255,255,.08);
   --g-input:rgba(255,255,255,.055);
@@ -411,7 +413,7 @@
     --g-orbs:radial-gradient(520px 380px at 6% 0%, rgba(200,16,46,.20), transparent 70%),
              radial-gradient(560px 420px at 100% 38%, rgba(70,110,220,.15), transparent 70%),
              radial-gradient(480px 360px at 20% 100%, rgba(255,140,60,.08), transparent 70%);
-    --g-surf:rgba(27,30,37,.60); --g-surf-strong:rgba(30,33,41,.88); --g-brd:rgba(255,255,255,.09); --g-line:rgba(255,255,255,.08);
+    --g-surf:rgba(27,30,37,.60); --g-surf-strong:rgba(30,33,41,.88); --g-pop:rgba(28,31,38,.985); --g-brd:rgba(255,255,255,.09); --g-line:rgba(255,255,255,.08);
     --g-input:rgba(255,255,255,.055); --g-sh:0 12px 32px rgba(0,0,0,.38); --g-hi:inset 0 1px 0 rgba(255,255,255,.06); --g-ink-soft:#a5adb9;
     --g-tint:rgba(255,90,112,.13); --g-tint-brd:rgba(255,90,112,.26); --g-tint-ink:#ff8798;
     --g-slate:rgba(148,163,184,.13); --g-slate-brd:rgba(148,163,184,.26); --g-slate-ink:#b6c0cf;
@@ -451,6 +453,9 @@
   background:var(--g-surf);border:1px solid var(--g-brd);border-radius:16px;box-shadow:var(--g-sh), var(--g-hi);
   -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
 }
+/* Aufklappende Liste (Warenkorb) liegt über dem Inhalt: fast deckend, damit nichts durchscheint */
+:root[data-theme] .cart-preview{background:var(--g-pop);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 -14px 40px rgba(15,23,42,.22), var(--g-hi);}
+:root[data-theme] .cart-preview-item{border-bottom-color:var(--g-line);}
 :root[data-theme] details.group{overflow:hidden;}
 :root[data-theme] details.group[open]{border-color:var(--g-tint-brd);box-shadow:var(--g-sh), var(--g-hi), 0 0 0 1px var(--g-tint);}
 :root[data-theme] details.group:hover{box-shadow:var(--g-sh), var(--g-hi);}

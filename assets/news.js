@@ -4,7 +4,7 @@
    Das Fenster "Was ist neu?" erscheint einmal, wenn es einen Eintrag gibt, der neuer ist als der zuletzt gesehene. */
 window.KDW_NEWS = [
   { date: '2026-12-10', items: [
-    'Neue Fotos im Katalog: Y-Stücke für Wasser- und Milchleitung, Dichtung Rohrkühler und Steck-Schnellkupplungen'
+    'Neue Fotos im Katalog: Y-Stücke für Wasser- und Milchleitung, Dichtung Rohrkühler, Steck-Schnellkupplungen, Reduzierung und Wasseranschluss'
   ]},
   { date: '2026-11-28', items: [
     'Neu im Katalog: Fliesenbohrer-Set und Diamant-Bohrkronen M14 (Ø 6, 10 und 68 mm) – bei Würth und Berner',

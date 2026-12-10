@@ -1850,6 +1850,17 @@ const PACK_WORDS = { Bund: ['Bund', 'Bunde'], Rolle: ['Rolle', 'Rollen'] };
 function formatQtyWithBundle(it, qtyStr){
   const qtyNum = parseFloat(String(qtyStr).replace(',', '.'));
   const plain = `${qtyStr} ${unitLabel(it.einheit, qtyNum)}`;
+  // Stückware mit Packungsgröße in der Info ("100 Stk. pro Packung" / "65 Stk. pro VPE"): ist die Menge ein Vielfaches,
+  // wird die Anzahl Packungen angehängt: "100 Stück (1 Packung)". Gebucht wird weiter in Stück (steht vorn).
+  if (/^stk/i.test((it.einheit || '').trim())){
+    const pm = (it.info || '').match(/(\d+)\s*Stk\.?\s*pro\s*(Packung|VPE)/i);
+    const per = pm ? parseInt(pm[1], 10) : 0, k = per ? qtyNum / per : 0;
+    if (per && Math.abs(k - Math.round(k)) < 0.001 && Math.round(k) >= 1){
+      const n = Math.round(k), isVpe = /vpe/i.test(pm[2]);
+      return `${plain} (${n} ${isVpe ? 'VPE' : (n === 1 ? 'Packung' : 'Packungen')})`;
+    }
+    return plain;
+  }
   if (!/lfm/i.test(it.einheit || '')) return plain;
   const info = it.info || '';
   let word, size;

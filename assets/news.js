@@ -3,6 +3,9 @@
    Bei jeder Veröffentlichung einen Eintrag ergänzen (Texte vorher mit Karel abstimmen).
    Das Fenster "Was ist neu?" erscheint einmal, wenn es einen Eintrag gibt, der neuer ist als der zuletzt gesehene. */
 window.KDW_NEWS = [
+  { date: '2026-12-10', items: [
+    'Neue Fotos im Katalog: Y-Stücke für Wasser- und Milchleitung, Dichtung Rohrkühler und Steck-Schnellkupplungen'
+  ]},
   { date: '2026-11-28', items: [
     'Neu im Katalog: Fliesenbohrer-Set und Diamant-Bohrkronen M14 (Ø 6, 10 und 68 mm) – bei Würth und Berner',
     '„Aus dem Auto abbuchen“ findest du jetzt im Menü unter „In Arbeit“',
